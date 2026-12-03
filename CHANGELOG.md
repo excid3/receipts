@@ -1,5 +1,7 @@
 ### Unreleased
 
+### 3.0.2
+
 * Fix negative and out-of-range `column_widths` hash keys on tables #47 - @dhyabi2
 
 ### 3.0.1
