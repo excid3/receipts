@@ -202,6 +202,8 @@ module Receipts
         when Numeric then (0...count).map { |i| [i, @column_widths] }.to_h
         else {}
         end
+        # Negative indexes count from the last column, like column(-1). Widths for columns the table doesn't have are ignored.
+        fixed = fixed.map { |i, width| [(i < 0) ? i + count : i, width] }.select { |i, _| i >= 0 && i < count }.to_h
 
         widths = natural.dup
         fixed.each { |i, width| widths[i] = width }

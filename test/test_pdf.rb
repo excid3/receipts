@@ -169,6 +169,22 @@ class TestPDF < Minitest::Test
     assert_equal [100, 150, 50], table.column_widths.map(&:round)
   end
 
+  def test_table_column_widths_hash_with_negative_index
+    doc = Receipts::PDF::Document.new
+    table = Receipts::PDF::Table.new(doc, [["a", "b", "c"]], width: 300, column_widths: {0 => 100, -1 => 50})
+    assert_equal [100, 150, 50], table.column_widths.map(&:round)
+  end
+
+  def test_table_column_widths_ignores_missing_columns
+    doc = Receipts::PDF::Document.new
+    table = Receipts::PDF::Table.new(doc, [["a", "b", "c"]], width: 300, column_widths: {1 => 100, 4 => 50})
+    widths = table.column_widths
+
+    assert_equal 3, widths.size
+    assert_equal 100, widths[1]
+    assert_in_delta 300, widths.sum, 0.01
+  end
+
   def test_long_tables_break_across_pages
     items = [["Item", "Amount"]] + Array.new(100) { |i| ["Item #{i}", "$#{i}"] }
     receipt = Receipts::Receipt.new(receipt_attributes(line_items: items))

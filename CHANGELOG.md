@@ -1,5 +1,7 @@
 ### Unreleased
 
+* Fix negative and out-of-range `column_widths` hash keys on tables #47 - @dhyabi2
+
 ### 3.0.1
 
 * Fix quadratic backtracking in the inline format tag regex on Ruby < 3.2 #46 - @p-w
