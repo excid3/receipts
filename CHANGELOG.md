@@ -1,5 +1,7 @@
 ### Unreleased
 
+* Keep the minus sign of an amount like `-$19.00` on the same line as the amount when text wraps
+
 ### 3.0.2
 
 * Fix negative and out-of-range `column_widths` hash keys on tables #47 - @dhyabi2
