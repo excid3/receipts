@@ -115,6 +115,20 @@ class TestPDF < Minitest::Test
     assert_equal ["one two", "three four"], lines.map { |line| line.runs.map(&:text).join }
   end
 
+  def test_text_wraps_after_hyphens_but_not_after_minus_signs
+    doc = Receipts::PDF::Document.new
+    wrap = ->(text, fits) do
+      doc.text_lines(text, {inline_format: true}, doc.width_of(fits) + 1).map { |line| line.runs.map(&:text).join }
+    end
+
+    assert_equal ["well-", "known"], wrap.call("well-known", "well-kn")
+    assert_equal ["Credit:", "-$19.00"], wrap.call("Credit: -$19.00", "Credit: -$1")
+    assert_equal ["Refund", "(-$5.00)"], wrap.call("Refund (-$5.00)", "Refund (-$5")
+    assert_equal ["Credit:", "-$19.00"], wrap.call("Credit: -<b>$19.00</b>", "Credit: -$1")
+    assert_equal ["well-", "known"], wrap.call("<b>well</b>-known", "well-kn")
+    assert_equal ["Option", "--all"], wrap.call("Option --all", "Option --a")
+  end
+
   def test_long_words_are_broken
     doc = Receipts::PDF::Document.new
     lines = doc.text_lines("x" * 50, {size: 10}, doc.width_of("x" * 10, size: 10) + 0.1)

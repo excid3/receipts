@@ -3,7 +3,8 @@ module Receipts
     # Wraps styled text into lines that fit a given width.
     #
     # Input is an Array of [text, Style] chunks. Lines break at spaces, after
-    # hyphens, and at newlines. Words wider than the line are broken anywhere.
+    # hyphens inside a word (not after the minus sign of "-$5.00" or "(-$5.00)"),
+    # and at newlines. Words wider than the line are broken anywhere.
     module TextLayout
       Style = Struct.new(:font, :size, :color, :link, :underline, :strikethrough, :rise,
         :character_spacing, :oblique, :fake_bold, keyword_init: true)
@@ -120,7 +121,7 @@ module Receipts
                   items << [:word, word]
                 end
                 word << [piece, style]
-                word = nil if piece.end_with?("-")
+                word = nil if word.map(&:first).join.match?(/[^-(]-+\z/)
               end
             end
           end
