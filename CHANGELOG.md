@@ -1,5 +1,7 @@
 ### Unreleased
 
+### 3.0.3
+
 * Keep the minus sign of an amount like `-$19.00` on the same line as the amount when text wraps
 
 ### 3.0.2
